@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Message 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* ===== MUSIC BUTTON ===== */
+.music-btn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    background:rgba(255,255,255,0.9);
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    transition:all 0.3s ease;
+    z-index:20;
+}
+
+.music-btn:hover{
+    transform:scale(1.1);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:350px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#ff4f8b;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:2px solid #ff4f8b;
+    outline:none;
+    font-size:1rem;
+    margin-top:15px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4f8b;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+.lock{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.shake{
+    animation:shake 0.4s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+.secret{
+    display:none;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* ===== NEXT BUTTON ===== */
+.next-btn{
+    margin-top:20px;
+    padding:14px 36px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    color:white;
+    background:linear-gradient(
+        135deg,
+        rgba(255,77,166,0.95),
+        rgba(255,128,191,0.95)
+    );
+    box-shadow:
+        0 10px 30px rgba(255,105,180,0.4),
+        inset 0 0 10px rgba(255,255,255,0.25);
+    transition:all 0.35s ease;
+}
+
+.next-btn:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(255,105,180,0.6),
+        inset 0 0 12px rgba(255,255,255,0.35);
+}
+
+.next-btn:active{
+    transform:scale(0.97);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊</button>
+
+<div class="container" id="lockBox">
+    <div class="lock">🔒</div>
+    <h1>Secret Page</h1>
+    <p>Enter the password you won 💖</p>
+    <input type="password" id="pass" placeholder="Enter password">
+    <button onclick="unlock()">Unlock 💌</button>
+</div>
+
+<div class="container secret" id="secretBox">
+    <div class="lock">🗝️</div>
+    <h1>My Key For You</h1>
+
+    <!-- ✨ CUSTOM MESSAGE ✨ -->
+    <p>
+        U are standing at 92 points.<br>
+        congratulations you managed to survive 3 months 💕<br>
+        Now the contract is in your hand ❤️
+    </p>
+
+    <!-- NEXT BUTTON -->
+    <button class="next-btn" onclick="goNext()">Continue 💖</button>
+</div>
+
+<!-- background music -->
+<audio id="bgm" src="musicd.mp3" autoplay loop></audio>
+
+<script>
+const bgm = document.getElementById("bgm");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+    if(bgm.paused){
+        bgm.play();
+        musicBtn.textContent = "🔊";
+    }else{
+        bgm.pause();
+        musicBtn.textContent = "🔇";
+    }
+}
+
+function unlock(){
+    const input = document.getElementById("pass");
+    const box = document.getElementById("lockBox");
+
+    if(input.value === "RS10000"){
+        box.style.display="none";
+        document.getElementById("secretBox").style.display="block";
+    }else{
+        box.classList.add("shake");
+        setTimeout(()=>box.classList.remove("shake"),400);
+        input.value="";
+    }
+}
+
+/* ===== NEXT PAGE ===== */
+function goNext(){
+    parent.postMessage("NEXT_PAGE","*");
+}
+</script>
+
+</body>
+</html>

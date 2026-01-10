@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories 💞</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top,#2b0040,#0b001a);
+    color:white;
+    overflow:hidden;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation: float 10s linear infinite;
+    opacity:0.6;
+}
+@keyframes float{
+    0%{transform:translateY(0) scale(1); opacity:0;}
+    20%{opacity:0.6;}
+    100%{transform:translateY(-110vh) scale(1.5); opacity:0;}
+}
+
+/* ===== HEADER ===== */
+.header{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:30px 20px 10px;
+    font-size:2.2rem;
+    animation: fadeDown 1.5s ease;
+}
+.sub{
+    font-size:1rem;
+    opacity:0.8;
+    margin-top:10px;
+}
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint{
+    text-align:center;
+    margin-top:10px;
+    font-size:0.9rem;
+    opacity:0.7;
+    animation: hint 2s infinite;
+}
+@keyframes hint{
+    0%,100%{opacity:0.4;}
+    50%{opacity:1;}
+}
+
+/* ===== GALLERY ===== */
+.gallery{
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:25px;
+    padding:40px 30px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scroll-snap-type:x mandatory;
+}
+.gallery::-webkit-scrollbar{
+    height:6px;
+}
+.gallery::-webkit-scrollbar-thumb{
+    background:hotpink;
+    border-radius:10px;
+}
+
+/* ===== CARD ===== */
+.card{
+    min-width:280px;
+    height:380px;
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+    scroll-snap-align:center;
+    box-shadow:0 20px 40px rgba(255,105,180,0.25);
+    animation: floatCard 6s ease-in-out infinite;
+    transition:transform 0.4s;
+}
+.card:hover{
+    transform:scale(1.07);
+}
+@keyframes floatCard{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-18px); }
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+/* ===== IMAGE OVERLAY ===== */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+.overlay img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:25px;
+    animation: zoom 0.6s ease;
+}
+@keyframes zoom{
+    from{transform:scale(0.6); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+/* ===== NEXT BUTTON ===== */
+.next{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:25;
+}
+
+
+.next-btn{
+    padding:16px 42px;
+    font-size:1.05rem;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(
+        135deg,
+        rgba(255,77,166,0.9),
+        rgba(255,128,191,0.9)
+    );
+    box-shadow:
+        0 10px 30px rgba(255,105,180,0.35),
+        inset 0 0 10px rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+    transition: all 0.4s ease;
+}
+
+.next-btn:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(255,105,180,0.55),
+        inset 0 0 12px rgba(255,255,255,0.35);
+}
+
+.next-btn:active{
+    transform: scale(0.97);
+}
+
+/* ===== MUSIC ICON ===== */
+.music-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    font-size:26px;
+    cursor:pointer;
+    z-index:20;
+    animation: spin 6s linear infinite;
+}
+.paused{
+    animation:none;
+    opacity:0.5;
+}
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="musicp.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-toggle" id="musicBtn">🎵</div>
+
+<div class="header">
+    Look at yourself no competition,its just perfect 💖
+    <div class="sub">Some moments deserve forever</div>
+</div>
+
+<div class="scroll-hint">👉 Scroll right to see more memories</div>
+
+<div class="gallery">
+    <div class="card"><img src="imj1.jpeg"></div>
+    <div class="card"><img src="imj2.jpeg"></div>
+    <div class="card"><img src="imj3.jpeg"></div>
+    <div class="card"><img src="imj4.jpeg"></div>
+    <div class="card"><img src="imj5.jpeg"></div>
+</div>
+
+<div class="next">
+    <button class="next-btn" onclick="goNext()">Continue Our Story 💖</button>
+</div>
+
+<div class="overlay" id="overlay">
+    <img id="fullImg">
+</div>
+
+<script>
+/* ===== FLOATING HEARTS ===== */
+const heartsBox = document.querySelector(".hearts");
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (Math.random()*18+14)+"px";
+    h.style.animationDuration = (Math.random()*5+7)+"s";
+    heartsBox.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+},400);
+
+/* ===== IMAGE VIEW ===== */
+const overlay = document.getElementById("overlay");
+const fullImg = document.getElementById("fullImg");
+
+document.querySelectorAll(".card img").forEach(img=>{
+    img.onclick = ()=>{
+        fullImg.src = img.src;
+        overlay.style.display = "flex";
+    }
+});
+overlay.onclick = ()=> overlay.style.display="none";
+
+/* ===== MUSIC CONTINUITY ===== */
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+let playing = localStorage.getItem("music") !== "off";
+
+music.volume = 0.4;
+if(playing) music.play();
+
+btn.onclick = ()=>{
+    if(playing){
+        music.pause();
+        btn.classList.add("paused");
+        localStorage.setItem("music","off");
+    }else{
+        music.play();
+        btn.classList.remove("paused");
+        localStorage.setItem("music","on");
+    }
+    playing = !playing;
+};
+
+/* ===== NEXT PAGE ===== */
+function goNext(){
+    document.body.style.opacity = "0";
+    setTimeout(()=>{
+        parent.postMessage("NEXT_PAGE","*");
+    },800);
+}
+</script>
+
+</body>
+</html>
